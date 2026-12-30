@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Nevadinhos</title>
+<meta name="claude:search" content="Nevadinhos é um jogo de Natal em português, do género Lemmings. Guias duendes até casa em 12 níveis, dando-lhes ferramentas e controlando uma nuvem de neve que tapa buracos, congela lagos e apaga lareiras. Píxel-art noturna, com uma árvore de Natal como mapa de níveis.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#140f33">
+<meta name="description" content="Um jogo de Natal do género Lemmings, com neve a sério.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage" data-mode="menu">
+  <canvas id="game" aria-label="Cenário do jogo"></canvas>
+
+  <section id="home">
+    <h1>Nevadinhos</h1>
+    <p>Os duendes caíram do trenó. Leva-os para casa.</p>
+    <div class="row"><button id="play" class="btn main">Jogar</button><button id="help" class="btn">Como se joga</button><button id="sound" class="btn">Som: ligado</button></div>
+    <p id="count"></p>
+  </section>
+  <nav id="tree" aria-label="Níveis"></nav>
+
+  <header id="hud">
+    <button id="menuBtn" aria-label="Menu"><svg viewBox="0 0 12 12"><path d="M1 2h10v2H1zM1 5h10v2H1zM1 8h10v2H1z"/></svg></button>
+    <span id="title"></span>
+    <span id="bulbs" aria-hidden="true"></span>
+    <span id="score" aria-live="polite"></span>
+    <button id="finish" hidden>Terminar</button>
+  </header>
+  <div id="toast" role="status"></div>
+  <footer id="bar">
+    <div id="tools"></div>
+    <div id="time">
+      <button id="pause" aria-label="Parar o tempo" title="Parar o tempo (espaço)"><svg viewBox="0 0 12 12"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button>
+      <button id="fast" aria-label="Avançar depressa" title="Avançar depressa (F)"><svg viewBox="0 0 12 12"><path d="M1 1h1v1h1v1h1v1h1v1h1V1h1v1h1v1h1v1h1v1h1v2h-1v1H9v1H8v1H7v1H6V7H5v1H4v1H3v1H2v1H1z"/></svg></button>
+    </div>
+  </footer>
+
+  <div id="cover" hidden>
+    <div id="card" role="dialog" aria-labelledby="cardTitle">
+      <svg id="santa" viewBox="0 0 14 14" shape-rendering="crispEdges" aria-hidden="true"><path fill="#e8293f" d="M4 0h5v1h2v1h1v2H3V2h1z"/><path fill="#fff" d="M11 3h2v2h-2zM2 4h10v2H2z"/><path fill="#ffcf9f" d="M3 6h8v3H3z"/><path fill="#1b1430" d="M4 6h1v2H4zM9 6h1v2H9z"/><path fill="#f598b4" d="M6 7h2v1H6z"/><path fill="#fff" d="M2 8h4v1h2V8h4v3h-1v1h-1v1H9v1H5v-1H4v-1H3v-1H2z"/><path fill="#a81a34" d="M6 10h2v1H6z"/></svg>
+      <h2 id="cardTitle"></h2>
+      <div id="stars" aria-hidden="true"><svg viewBox="0 0 11 11"><path d="M5 0h1v2h1v2h4v1h-1v1H9v1H8v1h1v3H8v-1H7V9H4v1H3v1H2V8h1V7H2V6H1V5H0V4h4V2h1z"/></svg><svg viewBox="0 0 11 11"><path d="M5 0h1v2h1v2h4v1h-1v1H9v1H8v1h1v3H8v-1H7V9H4v1H3v1H2V8h1V7H2V6H1V5H0V4h4V2h1z"/></svg><svg viewBox="0 0 11 11"><path d="M5 0h1v2h1v2h4v1h-1v1H9v1H8v1h1v3H8v-1H7V9H4v1H3v1H2V8h1V7H2V6H1V5H0V4h4V2h1z"/></svg></div>
+      <p id="cardText"></p>
+      <p id="cardNote"></p>
+      <div id="cardButtons" class="row"></div>
+    </div>
+  </div>
+</div>
+<script src="js/paint.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'pt.nevadinhos'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'pt.nevadinhos'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+    // O jogo é o mesmo da web: a pasta ../web entra no APK tal como está.
+    sourceSets.main.assets.srcDirs = ['../../web']
+    // Chave de desenvolvimento, para instalar à mão e atualizar por cima. Não serve para a Play Store.
+    signingConfigs.debug {
+        storeFile file('debug.keystore')
+        storePassword 'android'
+        keyAlias 'androiddebugkey'
+        keyPassword 'android'
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
